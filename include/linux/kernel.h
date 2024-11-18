@@ -169,7 +169,7 @@ enum system_states {
 };
 extern enum system_states system_state;
 
-extern int kexec_early_dump(void);
+//extern int kexec_early_dump(void);
 
 /* Rebuild everything on CONFIG_DYNAMIC_FTRACE */
 #ifdef CONFIG_DYNAMIC_FTRACE
