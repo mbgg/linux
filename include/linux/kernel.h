@@ -169,7 +169,10 @@ enum system_states {
 };
 extern enum system_states system_state;
 
+// TODO place to real line, just dumped here...
+#ifdef CONFIG_EARLY_KDUMP
 void kexec_early_dump(void);
+#endif
 
 /* Rebuild everything on CONFIG_DYNAMIC_FTRACE */
 #ifdef CONFIG_DYNAMIC_FTRACE
