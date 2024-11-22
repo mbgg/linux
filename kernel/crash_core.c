@@ -51,10 +51,13 @@ int kimage_crash_copy_vmcoreinfo(struct kimage *image)
 	nr_pages = DIV_ROUND_UP(VMCOREINFO_BYTES, PAGE_SIZE);
 	order = get_order(VMCOREINFO_BYTES);
 
+ pr_err("%s %d\n", __func__, __LINE__);
 	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
 		return 0;
+ pr_err("%s %d\n", __func__, __LINE__);
 	if (image->type != KEXEC_TYPE_CRASH)
 		return 0;
+ pr_err("%s %d\n", __func__, __LINE__);
 
 	/*
 	 * For kdump, allocate one vmcoreinfo safe copy from the
@@ -73,15 +76,18 @@ int kimage_crash_copy_vmcoreinfo(struct kimage *image)
 	for (i = 0; i < nr_pages; i++)
 		vmcoreinfo_pages[i] = vmcoreinfo_base + i;
 
+ pr_err("%s %d\n", __func__, __LINE__);
 	safecopy = vmap(vmcoreinfo_pages, nr_pages, VM_MAP, PAGE_KERNEL);
 	if (!safecopy) {
 		pr_warn("Could not vmap vmcoreinfo buffer\n");
 		return -ENOMEM;
 	}
 
+ pr_err("%s %d\n", __func__, __LINE__);
 	image->vmcoreinfo_data_copy = safecopy;
 	crash_update_vmcoreinfo_safecopy(safecopy);
 
+ pr_err("%s %d\n", __func__, __LINE__);
 	return 0;
 }
 
