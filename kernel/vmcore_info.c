@@ -137,7 +137,7 @@ void hwerr_log_error_type(enum hwerr_error_type src)
 }
 EXPORT_SYMBOL_GPL(hwerr_log_error_type);
 
-static int __init crash_save_vmcoreinfo_init(void)
+int __init crash_save_vmcoreinfo_init(void)
 {
 	int order;
 	order = get_order(VMCOREINFO_BYTES);
