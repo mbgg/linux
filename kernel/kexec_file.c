@@ -29,6 +29,7 @@
 #include <linux/dma-map-ops.h>
 #include <linux/kexec_handover.h>
 #include "kexec_internal.h"
+#include "kexec_file.h"
 
 #ifdef CONFIG_KEXEC_SIG
 static bool sig_enforce = IS_ENABLED(CONFIG_KEXEC_SIG_FORCE);
@@ -53,8 +54,6 @@ static bool check_ima_segment_index(struct kimage *image, int i)
 	return false;
 }
 #endif
-
-static int kexec_calculate_store_digests(struct kimage *image);
 
 /* Maximum size in bytes for kernel/initrd files. */
 #define KEXEC_FILE_SIZE_MAX	min_t(s64, 4LL << 30, SSIZE_MAX)
@@ -83,7 +82,7 @@ int kexec_image_probe_default(struct kimage *image, void *buf,
 	return -ENOEXEC;
 }
 
-static void *kexec_image_load_default(struct kimage *image)
+void *kexec_image_load_default(struct kimage *image)
 {
 	if (!image->fops || !image->fops->load)
 		return ERR_PTR(-ENOEXEC);
@@ -830,7 +829,7 @@ static bool kexec_only_cma_segments(struct kimage *image)
 }
 
 /* Calculate and store the digest of segments */
-static int kexec_calculate_store_digests(struct kimage *image)
+int kexec_calculate_store_digests(struct kimage *image)
 {
 	struct sha256_ctx sctx;
 	int ret = 0, i, j, zero_buf_sz, sha_region_sz;
