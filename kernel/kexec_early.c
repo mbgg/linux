@@ -211,3 +211,10 @@ int __init crash_early_kdump_init(void)
 	kexec_early_dump();
 	return 0;
 }
+
+static int __init crash_early(void)
+{
+	panic(0);
+	return 0;
+}
+core_initcall(crash_early)
