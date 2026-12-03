@@ -1342,6 +1342,29 @@ source "usr/Kconfig"
 
 endif
 
+config EARLY_KDUMP
+	bool "Allow kdump to work with build-in crash kernel early in the boot process"
+	depends on KEXEC_CORE
+	depends on KEXEC_FILE
+	help
+	  Allow to create a Kdump early at boot time, before we get to user-space.
+	  This allows to compile into the host kernel a crash kernel with crash initrd
+	  that will be loaded in case of an early crash.
+
+	  if unsure say N.
+
+if EARLY_KDUMP
+
+config EARLY_KDUMP_SOURCE
+	string "Early Kdump crash kernel source file"
+	default ""
+	help
+	  Allow to create a Kdump early at boot time, before we get to user-space.
+	  This allows to compile into the host kernel a crash kernel and crash initrd
+	  that will be loaded in case of an early crash.
+
+endif
+
 config BOOT_CONFIG
 	bool "Boot config support"
 	select BLK_DEV_INITRD if !BOOT_CONFIG_EMBED

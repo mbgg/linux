@@ -12,7 +12,7 @@ compress-$(CONFIG_INITRAMFS_COMPRESSION_LZO)	:= lzo
 compress-$(CONFIG_INITRAMFS_COMPRESSION_LZ4)	:= lz4
 compress-$(CONFIG_INITRAMFS_COMPRESSION_ZSTD)	:= zstd
 
-obj-$(CONFIG_BLK_DEV_INITRD) := initramfs_data.o
+obj-$(CONFIG_BLK_DEV_INITRD) += initramfs_data.o
 
 $(obj)/initramfs_data.o: $(obj)/initramfs_inc_data
 
@@ -79,5 +79,18 @@ $(obj)/initramfs_inc_data: $(cpio-data) FORCE
 	+$(call if_changed,$(compress-y))
 
 targets += initramfs_data.cpio initramfs_inc_data
+
+# EARLY_KDUMP
+
+obj-$(CONFIG_EARLY_KDUMP) += early_kdump_data.o
+
+$(obj)/early_kdump_data.o: $(obj)/early_kdump_inc_data
+
+early_kdump-input := $(CONFIG_EARLY_KDUMP_SOURCE)
+
+$(obj)/early_kdump_inc_data: $(early_kdump-input) FORCE
+	$(call if_changed,copy)
+
+targets += early_kdump_inc_data
 
 subdir-$(CONFIG_UAPI_HEADER_TEST) += include
