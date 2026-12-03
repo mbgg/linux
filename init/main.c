@@ -19,6 +19,7 @@
 #include <linux/proc_fs.h>
 #include <linux/binfmts.h>
 #include <linux/kernel.h>
+#include <linux/kexec.h>
 #include <linux/syscalls.h>
 #include <linux/stackprotector.h>
 #include <linux/string.h>
@@ -1252,6 +1253,8 @@ void start_kernel(void)
 	taskstats_init_early();
 	delayacct_init();
 
+	if (IS_ENABLED(CONFIG_EARLY_KDUMP))
+		crash_early_kdump_init();
 	acpi_subsystem_init();
 	arch_post_acpi_subsys_init();
 	kcsan_init();

@@ -585,7 +585,9 @@ int __init crash_notes_memory_init(void)
 	}
 	return 0;
 }
+#ifndef CONFIG_EARLY_KDUMP
 subsys_initcall(crash_notes_memory_init);
+#endif
 
 #endif /*CONFIG_CRASH_DUMP*/
 

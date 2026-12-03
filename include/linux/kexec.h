@@ -520,6 +520,11 @@ extern void *kimage_map_segment(struct kimage *image, int idx);
 extern void kimage_unmap_segment(void *buffer);
 int crash_save_vmcoreinfo_init(void);
 int crash_notes_memory_init(void);
+
+#ifdef CONFIG_EARLY_KDUMP
+int crash_early_kdump_init(void);
+#endif
+
 #else /* !CONFIG_KEXEC_CORE */
 struct pt_regs;
 struct task_struct;
