@@ -19,6 +19,7 @@
 #include <linux/proc_fs.h>
 #include <linux/binfmts.h>
 #include <linux/kernel.h>
+#include <linux/kexec.h>
 #include <linux/syscalls.h>
 #include <linux/stackprotector.h>
 #include <linux/string.h>
@@ -1255,6 +1256,9 @@ void start_kernel(void)
 	acpi_subsystem_init();
 	arch_post_acpi_subsys_init();
 	kcsan_init();
+#ifdef CONFIG_EARLY_KDUMP
+	crash_early_kdump_init();
+#endif
 
 	/* Do the rest non-__init'ed, we're now alive */
 	rest_init();
