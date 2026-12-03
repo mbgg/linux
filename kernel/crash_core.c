@@ -554,7 +554,7 @@ void crash_save_cpu(struct pt_regs *regs, int cpu)
 
 
 
-static int __init crash_notes_memory_init(void)
+int __init crash_notes_memory_init(void)
 {
 	/* Allocate memory for saving cpu registers. */
 	size_t size, align;
