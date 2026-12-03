@@ -250,4 +250,6 @@ int __init crash_save_vmcoreinfo_init(void)
 	return 0;
 }
 
+#ifndef CONFIG_EARLY_KDUMP
 subsys_initcall(crash_save_vmcoreinfo_init);
+#endif
