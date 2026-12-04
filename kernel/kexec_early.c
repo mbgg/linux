@@ -158,6 +158,10 @@ static int __init kexec_early_dump(void)
 	if (ret)
 		goto out;
 
+	ret = machine_kexec_prepare(image);
+	if (ret)
+		goto out;
+
 	ret = kimage_crash_copy_vmcoreinfo(image);
 	if (ret)
 		goto out;
