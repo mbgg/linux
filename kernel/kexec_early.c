@@ -37,7 +37,7 @@ static void kimage_early_post_load_cleanup(struct kimage *image)
 {
 	struct purgatory_info *pi = &image->purgatory_info;
 
-	kfree(image->kernel_buf);
+	kvfree(image->kernel_buf);
 	image->kernel_buf = NULL;
 
 	kfree(pi->purgatory_buf);
@@ -70,7 +70,7 @@ kimage_early_prepare_segments(struct kimage *image)
 	void *ldata;
 
 	image->kernel_buf_len = (unsigned long) __early_kdump_size;
-	image->kernel_buf = kmemdup(__early_kdump_start, image->kernel_buf_len,
+	image->kernel_buf = kvmemdup(__early_kdump_start, image->kernel_buf_len,
 								GFP_KERNEL);
 
 	/* Call arch image probe handlers */
