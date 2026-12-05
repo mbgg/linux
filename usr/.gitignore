@@ -2,5 +2,7 @@
 /initramfs_data.cpio
 /initramfs_inc_data
 
+usr/early_kdump_inc_data
+
 # Keep around until cleanup in scripts/remove-stale-files
 /gen_init_cpio
