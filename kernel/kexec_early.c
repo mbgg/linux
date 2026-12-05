@@ -73,6 +73,9 @@ kimage_early_prepare_segments(struct kimage *image)
 	image->kernel_buf = kvmemdup(__early_kdump_start, image->kernel_buf_len,
 								GFP_KERNEL);
 
+	image->cmdline_buf_len = strlen(saved_command_line);
+	image->cmdline_buf = kmemdup(saved_command_line, image->cmdline_buf_len, GFP_KERNEL);
+
 	/* Call arch image probe handlers */
 	ret = arch_kexec_kernel_image_probe(image, image->kernel_buf,
 					    image->kernel_buf_len);
