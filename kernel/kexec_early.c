@@ -35,16 +35,11 @@ extern unsigned long __early_kdump_size;
 
 static void kimage_early_post_load_cleanup(struct kimage *image)
 {
-	struct purgatory_info *pi = &image->purgatory_info;
-
 	kvfree(image->kernel_buf);
 	image->kernel_buf = NULL;
 
-	kfree(pi->purgatory_buf);
-	pi->purgatory_buf = NULL;
-
-	kfree(pi->sechdrs);
-	pi->sechdrs = NULL;
+	kfree(image->cmdline_buf);
+	image->cmdline_buf = NULL;
 
 #ifdef CONFIG_IMA_KEXEC
 	vfree(image->ima_buffer);
