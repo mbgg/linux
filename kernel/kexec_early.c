@@ -35,11 +35,23 @@ extern unsigned long __early_kdump_size;
 
 static void kimage_early_post_load_cleanup(struct kimage *image)
 {
+	struct purgatory_info *pi = &image->purgatory_info;
+
 	kvfree(image->kernel_buf);
 	image->kernel_buf = NULL;
 
 	kfree(image->cmdline_buf);
 	image->cmdline_buf = NULL;
+
+	if (pi->purgatory_buf) {
+		vfree(pi->purgatory_buf);
+		pi->purgatory_buf = NULL;
+	}
+
+	if (pi->sechdrs) {
+		vfree(pi->sechdrs);
+		pi->sechdrs = NULL;
+	}
 
 #ifdef CONFIG_IMA_KEXEC
 	vfree(image->ima_buffer);
@@ -68,7 +80,7 @@ kimage_early_prepare_segments(struct kimage *image)
 	image->kernel_buf = kvmemdup(__early_kdump_start, image->kernel_buf_len,
 								GFP_KERNEL);
 
-	image->cmdline_buf_len = strlen(saved_command_line);
+	image->cmdline_buf_len = strlen(saved_command_line) + 1;
 	image->cmdline_buf = kmemdup(saved_command_line, image->cmdline_buf_len, GFP_KERNEL);
 
 	/* Call arch image probe handlers */
@@ -200,7 +212,7 @@ out:
 	arch_kexec_protect_crashkres();
 
 	kimage_free(image);
-	return 0;
+	return ret;
 }
 
 int __init crash_early_kdump_init(void)
