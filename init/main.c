@@ -1256,9 +1256,8 @@ void start_kernel(void)
 	acpi_subsystem_init();
 	arch_post_acpi_subsys_init();
 	kcsan_init();
-#ifdef CONFIG_EARLY_KDUMP
-	crash_early_kdump_init();
-#endif
+	if (IS_ENABLED(CONFIG_EARLY_KDUMP))
+		crash_early_kdump_init();
 
 	/* Do the rest non-__init'ed, we're now alive */
 	rest_init();
